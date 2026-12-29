@@ -31,6 +31,8 @@ bundle exec rake # specs and rubocop
 
 ## What we look for
 
+- It works on Ruby 4.1 or newer, and so does the library that it is for. We cannot accept support for an older Ruby, because Ract does not run
+  there.
 - It uses only the public methods of Ract. If you need more, open an issue in [ract](https://github.com/thadeu/ract/issues).
 - It adds no runtime dependency, and changes nothing until someone asks for it.
 - It is small, and its words are the ones of Ract.

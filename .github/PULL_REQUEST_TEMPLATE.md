@@ -5,7 +5,7 @@
 ## Checklist
 
 - [ ] One idea in this pull request
-- [ ] `bundle exec rake` passes
+- [ ] `bundle exec rake` passes on Ruby 4.1 or newer, with no code for older versions
 - [ ] A spec for each change of behaviour
 - [ ] A page in `docs/`, or an update to it
 - [ ] A line in `CHANGELOG.md`, under `Unreleased`

@@ -18,6 +18,11 @@ Ract stays small: Go words in Ruby, and no dependencies. What connects it to ano
 | A pattern that many apps repeat | here |
 | Something for one app only | that app |
 
+## Requirements
+
+**Ruby 4.1 or newer**, the same as Ract, which is built on the Ractors of that version. Older versions are not supported, and a contrib for them
+cannot be accepted.
+
 ## How it works
 
 Each contrib is one file that you ask for, so you load only what you use:
