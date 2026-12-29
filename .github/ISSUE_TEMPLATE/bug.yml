@@ -1,0 +1,36 @@
+name: Bug
+description: A contrib does something wrong
+labels: [ bug ]
+
+body:
+  - type: input
+    id: contrib
+    attributes:
+      label: Which contrib?
+      placeholder: ract/contrib/...
+    validations:
+      required: true
+
+  - type: textarea
+    id: code
+    attributes:
+      label: The smallest code that shows it
+      render: ruby
+    validations:
+      required: true
+
+  - type: textarea
+    id: result
+    attributes:
+      label: What happens, and what did you expect?
+      description: Paste the whole error message.
+    validations:
+      required: true
+
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: The output of `ruby -v`, and the versions of ract, ract-contrib and the library.
+    validations:
+      required: true

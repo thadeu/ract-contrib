@@ -1,0 +1,111 @@
+AllCops:
+  SuggestExtensions: false
+  DisabledByDefault: false
+  NewCops: enable
+  TargetRubyVersion: 4.0
+  Exclude:
+    - 'vendor/**/*'
+    - 'tmp/**/*'
+
+# Layout
+Layout/LineLength:
+  Max: 120
+
+Layout/EmptyLinesAroundModuleBody:
+  Enabled: true
+
+Layout/EmptyLinesAroundClassBody:
+  Enabled: true
+
+Layout/EmptyLinesAroundMethodBody:
+  Enabled: true
+
+Layout/EmptyLinesAroundBlockBody:
+  Enabled: true
+
+# Style
+Style/Documentation:
+  Enabled: false
+
+Style/DocumentationMethod:
+  Enabled: false
+
+Style/StringLiterals:
+  EnforcedStyle: single_quotes
+  Enabled: true
+
+Style/SymbolArray:
+  EnforcedStyle: brackets
+  Enabled: true
+
+Style/WordArray:
+  EnforcedStyle: brackets
+  Enabled: true
+
+Style/FrozenStringLiteralComment:
+  Enabled: true
+  SafeAutoCorrect: true
+
+Style/TrailingCommaInArrayLiteral:
+  EnforcedStyleForMultiline: consistent_comma
+
+Style/TrailingCommaInHashLiteral:
+  EnforcedStyleForMultiline: consistent_comma
+
+Style/DocumentDynamicEvalDefinition:
+  Enabled: false
+
+# The modifier form cannot see the variables of `while ... in`.
+Style/WhileUntilModifier:
+  Enabled: false
+
+Style/SpecialGlobalVars:
+  Enabled: false
+
+Style/RescueModifier:
+  Exclude:
+    - 'spec/**/*'
+
+Style/Semicolon:
+  AllowAsExpressionSeparator: true
+
+# The gem asks for a release candidate, which TargetRubyVersion cannot say.
+Gemspec/RequiredRubyVersion:
+  Enabled: false
+
+# Metrics
+Metrics/AbcSize:
+  Max: 20
+
+Metrics/BlockLength:
+  Exclude:
+    - 'spec/**/*'
+    - '*.gemspec'
+
+Metrics/ClassLength:
+  Max: 150
+
+Metrics/MethodLength:
+  Max: 15
+
+Metrics/CyclomaticComplexity:
+  Max: 8
+
+# Naming
+Naming/VariableName:
+  EnforcedStyle: snake_case
+
+Naming/MethodName:
+  EnforcedStyle: snake_case
+
+# Bundler
+Bundler/OrderedGems:
+  Enabled: true
+
+Lint/UnreachableLoop:
+  Exclude:
+    - 'spec/**/*'
+
+Naming/PredicateMethod:
+  Exclude:
+    - 'spec/**/*'

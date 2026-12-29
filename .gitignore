@@ -1,0 +1,9 @@
+.DS_Store
+/.bundle/
+/coverage/
+/pkg/
+/tmp/
+/vendor/
+/Gemfile.lock
+*.gem
+.rspec_status

@@ -1,0 +1,10 @@
+blank_issues_enabled: true
+
+contact_links:
+  - name: A problem in Ract itself
+    url: https://github.com/thadeu/ract/issues
+    about: go, async def, chans, wait groups and select live in the ract gem
+
+  - name: A security problem
+    url: https://github.com/thadeu/ract-contrib/security/advisories/new
+    about: Report it in private, not in an issue

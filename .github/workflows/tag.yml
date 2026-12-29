@@ -1,0 +1,97 @@
+name: Tag
+
+# Tags main and publishes a release once CI is green, when a commit since the
+# last tag has a subject like (the most recent one wins, merged commits count):
+#
+#   tag(patch): fix the sqlite timeout
+#   tag(minor): add the sqlite contrib
+#   tag(major): drop Ruby 4.1
+#   tag(1.0.0): first stable release
+#
+# The same commit changes lib/ract/contrib/version.rb to that version.
+#
+# The gem of the release then goes to RubyGems, with no key: rubygems.org trusts
+# this file. Run the workflow by hand to publish a release that is not there yet.
+
+on:
+  workflow_run:
+    workflows: [ CI ]
+    types: [ completed ]
+    branches: [ main ]
+
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release to publish on RubyGems, as v1.0.0
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.tag.outputs.version }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+
+      - name: Read tag from the commit subjects
+        id: target
+        run: |
+          last=$(git describe --tags --abbrev=0 --match 'v*' HEAD 2>/dev/null || true)
+
+          target=$(git log --format=%s "${last:+$last..}HEAD" | sed -nE 's/^tag\((patch|minor|major|v?[0-9]+\.[0-9]+\.[0-9]+)\): .+/\1/p' | head -n1)
+
+          echo "value=$target" >> "$GITHUB_OUTPUT"
+
+      - name: Create and push the tag
+        id: tag
+        if: steps.target.outputs.value != ''
+        run: |
+          version=$(script/tag "${{ steps.target.outputs.value }}" HEAD | cut -d' ' -f1)
+
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Create the release
+        if: steps.tag.outputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.tag.outputs.version }}
+        run: |
+          previous=$(git describe --tags --abbrev=0 --match 'v*' "$VERSION^" 2>/dev/null || true)
+
+          git log --no-merges --format='- %s (%h)' "${previous:+$previous..}$VERSION" > notes.md
+
+          gem build ract-contrib.gemspec
+
+          gh release create "$VERSION" ract-contrib-*.gem --title "$VERSION" --notes-file notes.md --verify-tag
+
+  publish:
+    needs: tag
+    if: ${{ !cancelled() && needs.tag.result != 'failure' && (inputs.version || needs.tag.outputs.version) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Download the gem of the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ inputs.version || needs.tag.outputs.version }}
+        run: gh release download "$VERSION" --pattern 'ract-contrib-*.gem'
+
+      - uses: rubygems/configure-rubygems-credentials@c6ca7f4bac0e29c9bde8eeae0a0a986b27efa05f # v2.2.0
+
+      - name: Publish on RubyGems
+        run: gem push ract-contrib-*.gem
