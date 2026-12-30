@@ -8,7 +8,8 @@ agent.
 - **A bridge to another library, or a pattern that many apps repeat.** The words of Ract (`go`, `chan`, `select`) belong in `ract`.
 - **Ruby 4.1 or newer, only.** Ract needs it. Do not add code, a CI job or a fallback for an older Ruby, and do not lower
   `required_ruby_version`. The library of a contrib has to work on 4.1 too.
-- **Each contrib stands alone.** It does not need another contrib, and `require 'ract/contrib'` loads none of them.
+- **Each contrib stands alone.** It does not need another contrib, and `require 'ract/contrib'` loads none of them. The only thing that they can
+  share is `Ract::Contrib::Driver`, the base class of the ones that stop a library when a context ends.
 - **Only the public API of Ract.** Do not call what has `# @api private`, do not read its instance variables, and do not reopen its classes.
 - **No new runtime dependency.** `ract` is the only one in the gemspec. The library of a contrib goes in the `Gemfile`, for the specs.
 - **Document only what works with a released `ract`**, not what is planned there.
