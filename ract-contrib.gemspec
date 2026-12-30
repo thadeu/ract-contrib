@@ -24,5 +24,5 @@ Gem::Specification.new do |spec|
   spec.files = Dir['lib/**/*.rb', 'CHANGELOG.md', 'LICENSE', 'README.md', base: __dir__]
   spec.require_paths = ['lib']
 
-  spec.add_dependency 'ract', '~> 1.0', '>= 1.0.1'
+  spec.add_dependency 'ract', '~> 1.1'
 end
